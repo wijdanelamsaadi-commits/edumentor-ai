@@ -13,17 +13,19 @@ def load_env_file() -> None:
     if not ENV_PATH.exists():
         return
 
-    for raw_line in ENV_PATH.read_text(encoding="utf-8").splitlines():
+    for raw_line in ENV_PATH.read_text(encoding="utf-8-sig").splitlines():
         line = raw_line.strip()
         if not line or line.startswith("#") or "=" not in line:
             continue
 
         key, value = line.split("=", 1)
         key = key.strip()
-        value = value.strip().strip('"').strip("'")
+        value = value.strip()
+        if len(value) >= 2 and value[0] in {"'", '"'} and value[-1] == value[0]:
+            value = value[1:-1]
+        if key:
+            os.environ.setdefault(key, value)
 
-        if key and not os.environ.get(key):
-            os.environ[key] = value
 
 
 @lru_cache
