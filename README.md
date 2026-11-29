@@ -325,10 +325,8 @@ Le backend doit recevoir ses secrets via les variables Railway. Le frontend doit
 
 ## Liens utiles
 
-- Application : https://frontend-wijdanelamsaadi-3560s-projects.vercel.app
-- API : https://edumentor-backend-production.up.railway.app
-- Swagger : https://edumentor-backend-production.up.railway.app/docs
-- Repository : https://github.com/wijdanelamsaadi-commits/edumentor-ai
+- [Interface déployée](https://frontend-wijdanelamsaadi-3560s-projects.vercel.app)
+- Pour tester les fonctionnalités qui nécessitent le backend, suivez les étapes de lancement local. La documentation interactive de FastAPI est accessible sur la route `/docs` du serveur local.
 
 ## Auteur / contexte du projet
 
